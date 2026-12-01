@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLORA BOX® | Regalos Express en Menos de 3 Horas · Guatemala</title>
+
+  <!-- Google Fonts Oficiales de Flora Box: Cinzel, Cormorant Garamond, Poppins y Alex Brush (caligrafía) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de Design Tokens de FLORA BOX -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botanical: '#1E3A2B',    /* Dark Botanical Green */
+            sage: '#7D9082',         /* Soft Sage Green */
+            linen: '#F3EFE6',        /* Linen Beige */
+            ivory: '#FAF8F5',        /* Ivory White */
+            nudepink: '#E4C3B7',     /* Nude Pink */
+            terracotta: '#D99B82',   /* Terracotta Peach */
+            gold: '#C4A462',         /* Polish Gold */
+            charcoal: '#2C2E2D',     /* Gris Grafito Marca */
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            sans: ['Poppins', 'sans-serif'],
+            script: ['Alex Brush', 'cursive'],
+          },
+          boxShadow: {
+            luxury: '0 20px 50px -12px rgba(30, 58, 43, 0.12)',
+            card: '0 10px 30px -5px rgba(30, 58, 43, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base y microinteracciones personalizadas */
+    body {
+      background-color: #FAF8F5;
+      color: #2C2E2D;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Textura sutil de papel fino para la tarjeta caligrafiada */
+    .paper-card {
+      background-color: #F3EFE6;
+      background-image: radial-gradient(rgba(196, 164, 98, 0.14) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Scrollbar elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7D9082;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1E3A2B;
+    }
+
+    /* Animación flotante suave */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Animación de pulso para botón WhatsApp */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: #25D366;
+      z-index: -1;
+      animation: pulseRing 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-nudepink/40 selection:text-botanical overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA SUPERIOR DE PROMESA OPERATIVA Y CONTADOR EN VIVO             -->
+  <!-- ===================================================================== -->
+  <div class="bg-botanical text-ivory text-xs sm:text-sm py-2.5 px-4 border-b border-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-1.5 text-center md:text-left">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 font-medium text-gold">
+          <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+          EXPRESS &lt; 3 HORAS
+        </span>
+        <span class="hidden sm:inline text-sage">|</span>
+        <span>Envío <strong>GRATIS</strong> en compras mayores a <strong>Q350</strong> (Ciudad de Guatemala)</span>
+        <span class="hidden lg:inline text-sage">|</span>
+        <span class="hidden lg:inline text-nudepink">📸 Foto previa por WhatsApp antes de despachar</span>
+      </div>
+      <div class="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs">
+        <span class="text-ivory/80">Próxima salida express:</span>
+        <span id="countdown-timer" class="font-mono font-semibold text-gold">38m 45s</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. NAVEGACIÓN PRINCIPAL STICKY CON LOGO OFICIAL VECTORIAL             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sage/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Oficial FLORA BOX (Fiel a la imagen de marca) -->
+      <a href="#inicio" class="flex items-center group focus:outline-none" aria-label="Inicio Flora Box">
+        <svg class="h-14 sm:h-16 w-auto transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 360 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Caja Isométrica Abierta con Rosa -->
+          <g transform="translate(142, 4)">
+            <!-- Solapa trasera izquierda (Gold) -->
+            <path d="M38 30 L14 23 L6 31 L24 38" stroke="#C4A462" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Solapa trasera derecha (Gold) -->
+            <path d="M38 30 L62 23 L70 31 L52 38" stroke="#C4A462" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Tallo de la rosa (Soft Sage Green) -->
+            <path d="M38 44 C38 35, 37 27, 38 19" stroke="#7D9082" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Hoja izquierda (Soft Sage Green) -->
+            <path d="M37 33 C29 31, 21 25, 19 18 C26 19, 33 24, 37 33 Z" fill="#7D9082" fill-opacity="0.35" stroke="#7D9082" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Hoja derecha (Soft Sage Green) -->
+            <path d="M39 31 C47 29, 54 24, 57 18 C50 19, 43 23, 39 31 Z" fill="#7D9082" fill-opacity="0.35" stroke="#7D9082" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Botón de Rosa (Nude Pink) -->
+            <path d="M38 20 C31 20, 27 14, 29 7 C31 3, 35 4, 38 6 C41 4, 45 3, 47 7 C49 14, 45 20, 38 20 Z" fill="#E4C3B7" stroke="#C28D7B" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M33 9 C36 12, 40 12, 43 9" stroke="#C28D7B" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Cuerpo de la caja (Soft Sage Green) -->
+            <path d="M16 38 L38 46 L60 38 L60 56 L38 65 L16 56 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M38 46 L38 65" stroke="#7D9082" stroke-width="2.1"/>
+            <!-- Solapa frontal izquierda (Soft Sage Green) -->
+            <path d="M16 38 L38 46 L31 53 L9 45 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+            <!-- Solapa frontal derecha (Soft Sage Green) -->
+            <path d="M60 38 L38 46 L45 53 L67 45 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Tipografía Principal FLORA BOX -->
+          <text x="180" y="103" text-anchor="middle" font-family="'Cinzel', serif" font-size="33" font-weight="500" letter-spacing="3">
+            <tspan fill="#2C2E2D">FLORA </tspan>
+            <tspan fill="#C4A462">BOX</tspan>
+          </text>
+
+          <!-- Subtítulo y líneas laterales -->
+          <line x1="34" y1="121" x2="72" y2="121" stroke="#2C2E2D" stroke-width="1.2"/>
+          <text x="180" y="125" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="9.5" font-weight="500" letter-spacing="2.4" fill="#2C2E2D">
+            FLORES • CHOCOLATES • DETALLES
+          </text>
+          <line x1="288" y1="121" x2="326" y2="121" stroke="#2C2E2D" stroke-width="1.2"/>
+        </svg>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal">
+        <a href="#catalogo" class="hover:text-gold transition-colors">Catálogo</a>
+        <a href="#crea-tu-box" class="hover:text-gold transition-colors flex items-center gap-1">
+          <span>Crea tu Box</span>
+          <span class="text-[10px] uppercase tracking-wider bg-nudepink/60 text-botanical px-2 py-0.5 rounded-full font-semibold">3 Pasos</span>
+        </a>
+        <a href="#asesor" class="hover:text-gold transition-colors">Asesor Express</a>
+        <a href="#como-funciona" class="hover:text-gold transition-colors">Cómo Funciona</a>
+        <a href="#contacto" class="hover:text-gold transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Acciones Rápidas (WhatsApp + Carrito) -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="https://wa.me/50223008800?text=Hola%20FLORA%20BOX%20%F0%9F%8C%B9%2C%20quisiera%20ayuda%20para%20enviar%20un%20regalo%20hoy."
+           target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-sage/40 text-botanical hover:bg-linen text-xs font-medium transition-all">
+          <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>WhatsApp VIP</span>
+        </a>
+
+        <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2 bg-botanical hover:bg-botanical/90 text-ivory px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-md transition-all active:scale-95">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Mi Pedido</span>
+          <span id="cart-badge" class="bg-gold text-botanical font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Botón menú móvil -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-botanical hover:bg-linen" aria-label="Abrir menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-sage/20 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#catalogo" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold">Catálogo de Combos</a>
+      <a href="#crea-tu-box" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold">Crea tu Flora Box (Personalizador)</a>
+      <a href="#asesor" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold">Asesor Express (10 seg)</a>
+      <a href="#como-funciona" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold">Cómo Funciona</a>
+      <a href="#contacto" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-gold">Contacto y Corporativo</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. HERO SECTION LUXURY BOTÁNICA                                       -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Ornamentos botánicos de fondo -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-nudepink/25 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Columna Izquierda: Propuesta de Valor -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-nudepink/45 border border-terracotta/40 text-botanical px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase">
+            <span>✨ Salvavidas de Última Hora</span>
+            <span>•</span>
+            <span>Entrega en &lt; 3 Horas</span>
+          </div>
+
+          <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold text-botanical leading-[1.15] tracking-tight">
+            TU REGALO PERFECTO, <span class="text-gold block sm:inline">ENTREGADO HOY.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Flores frescas de corte boutique, chocolates gourmet y detalles inolvidables reunidos en una sola caja de lujo personalizada. Resuelve cumpleaños, aniversarios y sorpresas sin salir de tu oficina.
+          </p>
+
+          <!-- 3 Pilares Operativos Observables -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
+            <span class="inline-flex items-center gap-1.5 bg-linen border border-sage/30 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-botanical">
+              <span class="text-gold font-bold">✓</span> Todo en una sola caja
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-linen border border-sage/30 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-botanical">
+              <span class="text-gold font-bold">✓</span> Foto previa por WhatsApp
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-linen border border-sage/30 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-botanical">
+              <span class="text-gold font-bold">✓</span> Tarjeta caligrafiada gratis
+            </span>
+          </div>
+
+          <!-- Botones de Acción Principales -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+            <a href="#crea-tu-box" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-botanical hover:bg-botanical/90 text-ivory px-7 py-4 rounded-2xl text-sm font-semibold tracking-wide shadow-luxury transition-all hover:-translate-y-0.5">
+              <span>Diseñar mi Flora Box</span>
+              <span class="text-gold text-base">→</span>
+            </a>
+            <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-linen hover:bg-nudepink/30 text-botanical border border-gold/50 px-7 py-4 rounded-2xl text-sm font-semibold transition-all">
+              <span>Ver Combos Listos (Desde Q179)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Composición Visual Luxury Interactiva -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-linen rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-luxury">
+            <!-- Badge Superior -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-terracotta text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                ⭐ Más Vendido · Q319
+              </span>
+              <span class="text-xs font-medium text-sage">Zonas 10, 14, 15, 16 y 11</span>
+            </div>
+
+            <!-- Ilustración Artística / Escaparate de Caja Flora Box -->
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-ivory via-linen to-nudepink/35 border border-gold/25 p-6 flex flex-col items-center justify-center min-h-[290px]">
+              <!-- SVG Ilustrativo de Caja de Lujo con Rosas, Ferrero, Oso y Globo -->
+              <svg class="w-64 h-56 drop-shadow-md" viewBox="0 0 300 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Globo corazón metálico Terracotta/Nude -->
+                <path d="M225 85 C225 85, 195 65, 195 45 C195 33, 205 26, 215 26 C221 26, 225 30, 225 34 C225 30, 229 26, 235 26 C245 26, 255 33, 255 45 C255 65, 225 85, 225 85 Z" fill="#D99B82" stroke="#C4A462" stroke-width="1.5"/>
+                <path d="M206 37 C209 33, 214 33, 216 36" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <line x1="225" y1="85" x2="215" y2="140" stroke="#C4A462" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+                <!-- Follaje Verde Salvia -->
+                <ellipse cx="95" cy="105" rx="26" ry="12" transform="rotate(-32 95 105)" fill="#7D9082"/>
+                <ellipse cx="145" cy="95" rx="26" ry="12" transform="rotate(24 145 95)" fill="#7D9082"/>
+                <ellipse cx="75" cy="128" rx="22" ry="10" transform="rotate(-15 75 128)" fill="#1E3A2B" opacity="0.85"/>
+
+                <!-- Ramo de Rosas Boutique -->
+                <circle cx="105" cy="112" r="22" fill="#E4C3B7" stroke="#C28D7B" stroke-width="1.5"/>
+                <path d="M97 112 C97 106, 113 106, 113 112 C113 117, 101 118, 101 112" stroke="#9F6554" stroke-width="1.5" fill="none"/>
+                <circle cx="132" cy="118" r="20" fill="#D99B82" stroke="#B6775E" stroke-width="1.5"/>
+                <path d="M125 118 C125 113, 139 113, 139 118 C139 122, 129 123, 129 118" stroke="#8C523B" stroke-width="1.5" fill="none"/>
+                <circle cx="92" cy="134" r="19" fill="#F2D7CE" stroke="#C28D7B" stroke-width="1.5"/>
+
+                <!-- Osito Peluche -->
+                <circle cx="182" cy="108" r="8" fill="#C9A882"/>
+                <circle cx="212" cy="108" r="8" fill="#C9A882"/>
+                <circle cx="197" cy="122" r="19" fill="#D8BA96"/>
+                <ellipse cx="197" cy="126" rx="8" ry="6" fill="#F3EFE6"/>
+                <circle cx="197" cy="124" r="2.5" fill="#2C2E2D"/>
+                <circle cx="190" cy="119" r="2" fill="#2C2E2D"/>
+                <circle cx="204" cy="119" r="2" fill="#2C2E2D"/>
+                <!-- Moño del oso -->
+                <path d="M197 141 L188 136 L188 146 Z M197 141 L206 136 L206 146 Z" fill="#1E3A2B"/>
+
+                <!-- Caja Rígida Luxury Flora Box -->
+                <rect x="65" y="140" width="170" height="82" rx="8" fill="#FAF8F5" stroke="#C4A462" stroke-width="2"/>
+                <!-- Bandeja de Chocolates Ferrero -->
+                <rect x="135" y="146" width="88" height="32" rx="4" fill="#1E3A2B"/>
+                <circle cx="151" cy="162" r="9" fill="#C4A462"/>
+                <circle cx="179" cy="162" r="9" fill="#C4A462"/>
+                <circle cx="207" cy="162" r="9" fill="#C4A462"/>
+                <!-- Listón Dorado y Sello -->
+                <rect x="65" y="178" width="170" height="14" fill="#E4C3B7"/>
+                <rect x="142" y="140" width="16" height="82" fill="#E4C3B7"/>
+                <circle cx="150" cy="185" r="13" fill="#1E3A2B" stroke="#C4A462" stroke-width="2"/>
+                <text x="150" y="189" text-anchor="middle" font-family="'Cinzel', serif" font-size="10" fill="#C4A462" font-weight="bold">FB</text>
+              </svg>
+
+              <div class="text-center mt-2">
+                <p class="font-cinzel text-lg font-semibold text-botanical">COMBO ABRAZO ESPECIAL</p>
+                <p class="text-xs text-charcoal/70">6 Rosas · 6 Chocolates · Oso · Globo · Tarjeta</p>
+              </div>
+            </div>
+
+            <!-- Etiquetas Flotantes Interactivas -->
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="bg-ivory p-3 rounded-2xl border border-sage/25 flex items-center gap-2.5 animate-float">
+                <span class="w-8 h-8 rounded-xl bg-nudepink/40 flex items-center justify-center text-botanical text-sm">✒️</span>
+                <div>
+                  <p class="text-xs font-semibold text-botanical">Tarjeta Caligrafiada</p>
+                  <p class="text-[11px] text-charcoal/65">Escrita a mano gratis</p>
+                </div>
+              </div>
+              <button onclick="quickAddCombo('abrazo')" class="bg-botanical hover:bg-botanical/90 text-ivory p-3 rounded-2xl flex items-center justify-center gap-2 text-xs font-semibold transition-all shadow-md cursor-pointer">
+                <span>+ Agregar por Q319</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA SUPERIOR DE PROMESA OPERATIVA Y CONTADOR EN VIVO             -->
+  <!-- ===================================================================== -->
+  <div class="bg-botanical text-ivory text-xs sm:text-sm py-2.5 px-4 border-b border-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-1.5 text-center md:text-left">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1">
+        <span>Entrega Express en menos de 3 horas en Ciudad de Guatemala</span>
+        <span class="hidden sm:inline text-sage">|</span>
+        <span>Envío <strong>GRATIS</strong> en compras mayores a <strong>Q350</strong></span>
+        <span class="hidden lg:inline text-sage">|</span>
+        <a href="https://wa.me/50255352327?text=Hola%20Flora%20Box%2C%20quisiera%20cotizar%20un%20regalo%20express."
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 font-semibold text-gold hover:underline">
+          <span>Atención VIP WhatsApp: +502 5535-2327</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs shrink-0">
+        <span class="text-ivory/80">Próxima salida express:</span>
+        <span id="countdown-timer" class="font-mono font-semibold text-gold">38m 45s</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. NAVEGACIÓN PRINCIPAL STICKY CON LOGO OFICIAL VECTORIAL             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sage/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Oficial FLORA BOX (Fiel a la imagen de marca) -->
+      <a href="#inicio" class="flex items-center group focus:outline-none" aria-label="Inicio Flora Box">
+        <svg class="h-14 sm:h-16 w-auto transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 360 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Caja Isométrica Abierta con Rosa -->
+          <g transform="translate(142, 4)">
+            <!-- Solapa trasera izquierda (Gold) -->
+            <path d="M38 30 L14 23 L6 31 L24 38" stroke="#C4A462" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Solapa trasera derecha (Gold) -->
+            <path d="M38 30 L62 23 L70 31 L52 38" stroke="#C4A462" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Tallo de la rosa (Soft Sage Green) -->
+            <path d="M38 44 C38 35, 37 27, 38 19" stroke="#7D9082" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Hoja izquierda (Soft Sage Green) -->
+            <path d="M37 33 C29 31, 21 25, 19 18 C26 19, 33 24, 37 33 Z" fill="#7D9082" fill-opacity="0.35" stroke="#7D9082" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Hoja derecha (Soft Sage Green) -->
+            <path d="M39 31 C47 29, 54 24, 57 18 C50 19, 43 23, 39 31 Z" fill="#7D9082" fill-opacity="0.35" stroke="#7D9082" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Botón de Rosa (Nude Pink) -->
+            <path d="M38 20 C31 20, 27 14, 29 7 C31 3, 35 4, 38 6 C41 4, 45 3, 47 7 C49 14, 45 20, 38 20 Z" fill="#E4C3B7" stroke="#C28D7B" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M33 9 C36 12, 40 12, 43 9" stroke="#C28D7B" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Cuerpo de la caja (Soft Sage Green) -->
+            <path d="M16 38 L38 46 L60 38 L60 56 L38 65 L16 56 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M38 46 L38 65" stroke="#7D9082" stroke-width="2.1"/>
+            <!-- Solapa frontal izquierda (Soft Sage Green) -->
+            <path d="M16 38 L38 46 L31 53 L9 45 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+            <!-- Solapa frontal derecha (Soft Sage Green) -->
+            <path d="M60 38 L38 46 L45 53 L67 45 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Tipografía Principal FLORA BOX -->
+          <text x="180" y="103" text-anchor="middle" font-family="'Cinzel', serif" font-size="33" font-weight="500" letter-spacing="3">
+            <tspan fill="#3F3F46">FLORA </tspan>
+            <tspan fill="#C4A462">BOX</tspan>
+          </text>
+
+          <!-- Subtítulo y líneas laterales -->
+          <line x1="34" y1="121" x2="72" y2="121" stroke="#3F3F46" stroke-width="1.2"/>
+          <text x="180" y="125" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="9.5" font-weight="500" letter-spacing="2.4" fill="#3F3F46">
+            FLORES • CHOCOLATES • DETALLES
+          </text>
+          <line x1="288" y1="121" x2="326" y2="121" stroke="#3F3F46" stroke-width="1.2"/>
+        </svg>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal">
+        <a href="#catalogo" class="hover:text-gold transition-colors">Catálogo</a>
+        <a href="#crea-tu-box" class="hover:text-gold transition-colors flex items-center gap-1">
+          <span>Crea tu Box</span>
+          <span class="text-[10px] uppercase tracking-wider bg-nudepink/60 text-botanical px-2 py-0.5 rounded-full font-semibold">3 Pasos</span>
+        </a>
+        <a href="#asesor" class="hover:text-gold transition-colors">Asesor Express</a>
+        <a href="#como-funciona" class="hover:text-gold transition-colors">Cómo Funciona</a>
+        <a href="#contacto" class="hover:text-gold transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Acciones Rápidas (WhatsApp + Carrito) -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="https://wa.me/50255352327?text=Hola%20Flora%20Box%2C%20quisiera%20cotizar%20un%20regalo%20express."
+           target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-sage/40 text-botanical hover:bg-linen text-xs font-medium transition-all">
+          <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>+502 5535-2327</span>
+        </a>
+          <div class="space-y-2.5 pt-4 border-t border-sage/20">
+            <button onclick="quickAddCombo('dulce')" class="w-full bg-botanical hover:bg-botanical/90 text-ivory py-3 rounded-xl text-sm font-semibold transition-all shadow-sm">
+              Agregar al Pedido · Q179
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="loadPresetIntoBuilder('dulce')" class="bg-ivory hover:bg-nudepink/30 text-botanical border border-sage/40 py-2.5 rounded-xl text-xs font-medium transition-all">
+                Personalizar
+              </button>
+              <a href="https://wa.me/50255352327?text=Hola%20FLORA%20BOX%20%F0%9F%8C%B9%2C%20quiero%20pedir%20el%20Combo%20*Dulce%20Sorpresa*%20(Q179)%20para%20entrega%20hoy."
+                 target="_blank" rel="noopener noreferrer"
+                 class="bg-[#25D366]/15 hover:bg-[#25D366]/25 text-botanical border border-[#25D366]/40 py-2.5 rounded-xl text-xs font-semibold text-center transition-all">
+                WhatsApp Directo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMBO 2: ABRAZO ESPECIAL (Q319 - PRODUCTO ESTRELLA) -->
+        <article class="bg-ivory rounded-3xl p-7 border-2 border-gold shadow-luxury flex flex-col justify-between relative transition-all hover:-translate-y-1">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-terracotta text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-md whitespace-nowrap">
+            ⭐ Más Vendido · Producto Estrella
+          </div>
+          </div>
+        </article>
+
+        <!-- COMBO 2: ABRAZO ESPECIAL (Q319 - PRODUCTO ESTRELLA) -->
+        <article class="bg-ivory rounded-3xl p-7 border-2 border-gold shadow-luxury flex flex-col justify-between relative transition-all hover:-translate-y-1">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-terracotta text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-md whitespace-nowrap">
+            ⭐ Producto Estrella · Más Vendido
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 mt-2">
+              <span class="bg-nudepink/50 text-botanical text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                Regalo Completo
+              </span>
+              <span class="font-cinzel text-3xl font-bold text-gold">Q319</span>
+            </div>
+
+            <!-- Visual SVG Combo 2 -->
+            <div class="h-44 rounded-2xl bg-linen border border-gold/30 mb-6 flex items-center justify-center p-4">
+              <svg class="w-44 h-36" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Globo corazón -->
+                <path d="M168 62 C168 62, 146 46, 146 31 C146 22, 153 17, 160 17 C165 17, 168 20, 168 23 C168 20, 171 17, 176 17 C183 17, 190 22, 190 31 C190 46, 168 62, 168 62 Z" fill="#D99B82" stroke="#C4A462" stroke-width="1.5"/>
+                <line x1="168" y1="62" x2="160" y2="105" stroke="#C4A462" stroke-width="1.4"/>
+                <!-- Rosas + Follaje -->
+                <ellipse cx="75" cy="80" rx="22" ry="10" transform="rotate(-25 75 80)" fill="#7D9082"/>
+                <circle cx="78" cy="88" r="16" fill="#C86D5B"/>
+                <circle cx="102" cy="85" r="16" fill="#E4C3B7"/>
+                <circle cx="90" cy="102" r="16" fill="#D99B82"/>
+                <!-- Oso Peluche -->
+                <circle cx="136" cy="80" r="6" fill="#C9A882"/>
+                <circle cx="158" cy="80" r="6" fill="#C9A882"/>
+                <circle cx="147" cy="91" r="14" fill="#D8BA96"/>
+                <circle cx="142" cy="89" r="1.5" fill="#2C2E2D"/>
+                <circle cx="152" cy="89" r="1.5" fill="#2C2E2D"/>
+                <!-- Caja Flora Box -->
+                <rect x="48" y="106" width="124" height="58" rx="6" fill="#FAF8F5" stroke="#C4A462" stroke-width="2"/>
+                <rect x="48" y="130" width="124" height="10" fill="#1E3A2B"/>
+                <circle cx="110" cy="135" r="9" fill="#C4A462"/>
+              </svg>
+            </div>
+
+            <h3 class="font-cinzel text-2xl font-semibold text-botanical">Abrazo Especial</h3>
+            <p class="text-xs text-charcoal/70 mt-1 mb-5">La combinación favorita para cumpleaños y fechas especiales.</p>
+
+            <ul class="space-y-2.5 text-sm text-charcoal/85 mb-6">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>6 rosas seleccionadas con flores de complemento</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>6 chocolates gourmet estilo Ferrero</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>Oso de peluche suave + Globo metálico temático</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>Caja estructurada Flora Box® + Tarjeta caligrafiada</span></li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-gold/30">
+            <button onclick="quickAddCombo('abrazo')" class="w-full bg-botanical hover:bg-botanical/90 text-ivory py-3.5 rounded-xl text-sm font-semibold transition-all shadow-md">
+              Agregar al Pedido · Q319
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="loadPresetIntoBuilder('abrazo')" class="bg-linen hover:bg-nudepink/30 text-botanical border border-gold/50 py-2.5 rounded-xl text-xs font-medium transition-all">
+                Personalizar
+              </button>
+              <a href="https://wa.me/50255352327?text=Hola%20FLORA%20BOX%20%F0%9F%8C%B9%2C%20quiero%20pedir%20el%20Combo%20Estrella%20*Abrazo%20Especial*%20(Q319)%20para%20entrega%20hoy."
+                 target="_blank" rel="noopener noreferrer"
+                 class="bg-[#25D366]/15 hover:bg-[#25D366]/25 text-botanical border border-[#25D366]/40 py-2.5 rounded-xl text-xs font-semibold text-center transition-all">
+                WhatsApp Directo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMBO 3: MOMENTO PLUS (Q489 - LUXURY + ENVÍO GRATIS) -->
+        <article class="bg-botanical text-ivory rounded-3xl p-7 border border-gold/50 shadow-luxury flex flex-col justify-between transition-all hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-gold/20 text-gold border border-gold/40 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                👑 Edición Luxury
+              </span>
+              <span class="font-cinzel text-2xl font-bold text-gold">Q489</span>
+            </div>
+
+            <!-- Visual SVG Combo 3 -->
+            <div class="h-44 rounded-2xl bg-white/5 border border-gold/25 mb-6 flex items-center justify-center p-4">
+              <svg class="w-44 h-36" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Botella Vino Tinto -->
+                <rect x="115" y="42" width="12" height="24" rx="2" fill="#C4A462"/>
+                <path d="M112 66 L130 66 L134 84 L134 148 L108 148 L108 84 Z" fill="#12241A" stroke="#C4A462" stroke-width="1.5"/>
+                <rect x="112" y="96" width="18" height="26" rx="2" fill="#FAF8F5"/>
+                <!-- Rosas Rojas -->
+                <circle cx="72" cy="82" r="16" fill="#B84A39"/>
+                <circle cx="94" cy="78" r="16" fill="#D99B82"/>
+                <circle cx="82" cy="98" r="16" fill="#9E3526"/>
+                <!-- Globo Corazón Dorado -->
+                <path d="M174 56 C174 56, 154 42, 154 29 C154 21, 160 16, 167 16 C171 16, 174 19, 174 22 C174 19, 177 16, 181 16 C188 16, 194 21, 194 29 C194 42, 174 56, 174 56 Z" fill="#C4A462"/>
+                <line x1="174" y1="56" x2="165" y2="105" stroke="#C4A462" stroke-width="1.3"/>
+                <!-- Caja Luxury -->
+                <rect x="46" y="108" width="128" height="58" rx="6" fill="#2C2E2D" stroke="#C4A462" stroke-width="2"/>
+                <rect x="46" y="132" width="128" height="10" fill="#C4A462"/>
+              </svg>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <h3 class="font-cinzel text-2xl font-semibold text-ivory">Momento Plus</h3>
+              <span class="text-[11px] bg-gold text-botanical font-bold px-2.5 py-0.5 rounded-full">Envío Gratis</span>
+            </div>
+            <p class="text-xs text-ivory/75 mt-1 mb-5">Elegancia absoluta para aniversarios y momentos inolvidables.</p>
+
+            <ul class="space-y-2.5 text-sm text-ivory/90 mb-6">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>8 rosas rojas seleccionadas con follaje fino</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>Botella de Vino Tinto Reserva 750 ml (+18 años)</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>Caja Ferrero Rocher x8 + Peluche grande + Globo</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <span>Caja Luxury Flora Box® + Tarjeta caligrafiada</span></li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-gold/30">
+            <button onclick="quickAddCombo('plus')" class="w-full bg-gold hover:bg-gold/90 text-botanical py-3 rounded-xl text-sm font-bold transition-all shadow-md">
+              Agregar al Pedido · Q489
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="loadPresetIntoBuilder('plus')" class="bg-white/10 hover:bg-white/20 text-ivory border border-gold/40 py-2.5 rounded-xl text-xs font-medium transition-all">
+                Personalizar
+              </button>
+              <a href="https://wa.me/50255352327?text=Hola%20FLORA%20BOX%20%F0%9F%8C%B9%2C%20quiero%20pedir%20la%20Edici%C3%B3n%20Luxury%20*Momento%20Plus*%20(Q489)%20(confirmo%20mayor%C3%ADa%20de%20edad%20%2B18)."
+                 target="_blank" rel="noopener noreferrer"
+                 class="bg-[#25D366] hover:bg-[#22c35e] text-botanical py-2.5 rounded-xl text-xs font-bold text-center transition-all">
+                WhatsApp Directo
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CONFIGURADOR INTERACTIVO EN 3 PASOS ("CREA TU FLORA BOX")          -->
+  <!-- ===================================================================== -->
+  <section id="crea-tu-box" class="py-16 sm:py-24 bg-linen border-y border-sage/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Experiencia Interactiva</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-botanical mt-1">
+          Crea tu Flora Box a Medida
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75 mt-2">
+          Arma tu caja en 3 pasos, escribe tu dedicatoria con vista previa caligráfica en vivo y envíala directo a nuestro taller.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Panel Izquierdo: Controles de Personalización (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- PASO 1: Base y Rosas -->
+          <div class="bg-ivory rounded-3xl p-6 sm:p-7 border border-sage/30 shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-botanical text-gold font-cinzel font-bold flex items-center justify-center text-sm">1</span>
+              <h3 class="font-cinzel text-xl font-semibold text-botanical">Elige la Base Floral y Color de Rosas</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+              <label class="cursor-pointer">
+                <input type="radio" name="boxBase" value="120" data-name="Caja Compacta (3 Rosas)" class="peer sr-only" onchange="updateBuilder()" />
+                <div class="p-4 rounded-2xl border border-sage/30 bg-linen/50 peer-checked:border-2 peer-checked:border-botanical peer-checked:bg-nudepink/25 transition-all">
+                  <p class="font-semibold text-sm text-botanical">Caja Compacta</p>
+                  <p class="text-xs text-charcoal/70 mt-0.5">3 rosas + follaje</p>
+                  <p class="font-cinzel font-bold text-gold text-base mt-2">Q120</p>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="boxBase" value="190" data-name="Caja Clásica (6 Rosas)" class="peer sr-only" checked onchange="updateBuilder()" />
+                <div class="p-4 rounded-2xl border border-sage/30 bg-linen/50 peer-checked:border-2 peer-checked:border-botanical peer-checked:bg-nudepink/25 transition-all">
+                  <p class="font-semibold text-sm text-botanical">Caja Clásica</p>
+                  <p class="text-xs text-charcoal/70 mt-0.5">6 rosas boutique</p>
+                  <p class="font-cinzel font-bold text-gold text-base mt-2">Q190</p>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="boxBase" value="290" data-name="Caja Luxury (12 Rosas)" class="peer sr-only" onchange="updateBuilder()" />
+                <div class="p-4 rounded-2xl border border-sage/30 bg-linen/50 peer-checked:border-2 peer-checked:border-botanical peer-checked:bg-nudepink/25 transition-all">
+                  <p class="font-semibold text-sm text-botanical">Caja Luxury</p>
+                  <p class="text-xs text-charcoal/70 mt-0.5">12 rosas premium</p>
+                  <p class="font-cinzel font-bold text-gold text-base mt-2">Q290</p>
+                </div>
+              </label>
+            </div>
+
+            <!-- Selector de Tono de Rosas -->
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2.5">Tono de Rosas: <strong id="selected-rose-label" class="text-botanical">Rojo Pasión</strong></span>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="selectRoseColor('Rojo Pasión', '#B83A2D', this)" class="rose-color-btn ring-2 ring-offset-2 ring-botanical flex items-center gap-2 px-3.5 py-2 rounded-full bg-linen text-xs font-medium">
+                  <span class="w-4 h-4 rounded-full bg-[#B83A2D]"></span> Rojo Pasión
+                </button>
+                <button type="button" onclick="selectRoseColor('Rosa Empolvado', '#E4C3B7', this)" class="rose-color-btn flex items-center gap-2 px-3.5 py-2 rounded-full bg-linen text-xs font-medium">
+                  <span class="w-4 h-4 rounded-full bg-[#E4C3B7] border border-sage/40"></span> Rosa Empolvado
+                </button>
+                <button type="button" onclick="selectRoseColor('Blanco Marfil', '#F5F0E6', this)" class="rose-color-btn flex items-center gap-2 px-3.5 py-2 rounded-full bg-linen text-xs font-medium">
+                  <span class="w-4 h-4 rounded-full bg-[#F5F0E6] border border-sage/50"></span> Blanco Marfil
+                </button>
+                <button type="button" onclick="selectRoseColor('Mix Durazno', '#D99B82', this)" class="rose-color-btn flex items-center gap-2 px-3.5 py-2 rounded-full bg-linen text-xs font-medium">
+                  <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#E4C3B7] via-[#D99B82] to-[#C4A462]"></span> Mix Durazno
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 2: Chocolates y Complementos -->
+          <div class="bg-ivory rounded-3xl p-6 sm:p-7 border border-sage/30 shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-botanical text-gold font-cinzel font-bold flex items-center justify-center text-sm">2</span>
+              <h3 class="font-cinzel text-xl font-semibold text-botanical">Añade Chocolates y Complementos</h3>
+            </div>
+
+            <!-- Chocolates -->
+            <div class="mb-5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Selección de Chocolates Ferrero Rocher</label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="chocOption" value="0" data-name="Sin chocolates extra" class="peer sr-only" onchange="updateBuilder()" />
+                  <div class="p-3 rounded-xl border border-sage/30 text-center text-xs peer-checked:border-2 peer-checked:border-botanical peer-checked:bg-linen font-medium">
+                    Sin chocolates<br/><span class="text-sage">Q0</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="chocOption" value="45" data-name="Chocolates Ferrero x6" class="peer sr-only" checked onchange="updateBuilder()" />
+                  <div class="p-3 rounded-xl border border-sage/30 text-center text-xs peer-checked:border-2 peer-checked:border-botanical peer-checked:bg-linen font-medium">
+                    Ferrero x6<br/><span class="text-gold font-bold">+Q45</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="chocOption" value="85" data-name="Upgrade Ferrero x16" class="peer sr-only" onchange="updateBuilder()" />
+                  <div class="p-3 rounded-xl border border-sage/30 text-center text-xs peer-checked:border-2 peer-checked:border-botanical peer-checked:bg-linen font-medium">
+                    Upgrade Ferrero x16<br/><span class="text-gold font-bold">+Q85</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Extras Checkboxes -->
+            <div class="space-y-3">
+              <label class="flex items-center justify-between p-3.5 rounded-2xl border border-sage/30 bg-linen/40 hover:bg-linen cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="extra-bear" value="65" data-name="Osito de peluche suave" checked onchange="updateBuilder()" class="w-4 h-4 accent-[#1E3A2B] rounded" />
+                  <div>
+                    <p class="text-sm font-medium text-botanical">🧸 Osito de peluche suave con moño</p>
+                    <p class="text-xs text-charcoal/65">El detalle favorito para abrazar</p>
+                  </div>
+                </div>
+                <span class="font-semibold text-sm text-gold">+Q65</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 rounded-2xl border border-sage/30 bg-linen/40 hover:bg-linen cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="extra-balloon" value="25" data-name="Globo metálico estándar" checked onchange="updateBuilder()" class="w-4 h-4 accent-[#1E3A2B] rounded" />
+                  <div>
+                    <p class="text-sm font-medium text-botanical">🎈 Globo metálico estándar</p>
+                    <p class="text-xs text-charcoal/65">Corazón, Feliz Cumpleaños o Te Amo</p>
+                  </div>
+                </div>
+                <span class="font-semibold text-sm text-gold">+Q25</span>
+              </label>
+
+              <div class="p-3.5 rounded-2xl border border-sage/30 bg-linen/40">
+                <label class="flex items-center justify-between cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" id="extra-custom-balloon" value="35" data-name="Globo personalizado con nombre" onchange="toggleCustomBalloonInput(); updateBuilder();" class="w-4 h-4 accent-[#1E3A2B] rounded" />
+                    <div>
+                      <p class="text-sm font-medium text-botanical">✨ Globo personalizado con nombre</p>
+                      <p class="text-xs text-charcoal/65">Rotulado artesanalmente a medida</p>
+                    </div>
+                  </div>
+                  <span class="font-semibold text-sm text-gold">+Q35</span>
+                </label>
+                <div id="custom-balloon-wrapper" class="hidden mt-3 pl-7">
+                  <input type="text" id="custom-balloon-text" maxlength="32" oninput="updateBuilder()" placeholder="Ej: Feliz Cumpleaños Sofía ✨" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-gold/50 text-xs focus:outline-none focus:ring-2 focus:ring-botanical" />
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl border border-sage/30 bg-linen/40">
+                <label class="flex items-center justify-between cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" id="extra-wine" value="95" data-name="Botella de Vino Tinto 750ml" onchange="toggleWineValidation(); updateBuilder();" class="w-4 h-4 accent-[#1E3A2B] rounded" />
+                    <div>
+                      <p class="text-sm font-medium text-botanical">🍷 Botella de Vino Tinto 750 ml</p>
+                      <p class="text-xs text-charcoal/65">Requiere verificación obligatoria de mayoría de edad (+18 años)</p>
+                    </div>
+                  </div>
+                  <span class="font-semibold text-sm text-gold">+Q95</span>
+                </label>
+                <div id="wine-age-wrapper" class="hidden mt-3 pl-7 bg-nudepink/30 p-2.5 rounded-xl border border-terracotta/40">
+                  <label class="flex items-center gap-2 text-xs font-medium text-botanical cursor-pointer">
+                    <input type="checkbox" id="wine-age-confirm" onchange="updateBuilder()" class="w-4 h-4 accent-[#1E3A2B]" />
+                    <span>Confirmo que tanto quien compra como quien recibe son mayores de 18 años (+18).</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 3: Tarjeta Caligrafiada y Zona de Entrega -->
+          <div class="bg-ivory rounded-3xl p-6 sm:p-7 border border-sage/30 shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-botanical text-gold font-cinzel font-bold flex items-center justify-center text-sm">3</span>
+              <h3 class="font-cinzel text-xl font-semibold text-botanical">Dedicatoria Caligrafiada y Entrega</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label class="block text-xs font-medium text-charcoal/75 mb-1">Para (Destinatario):</label>
+                <input type="text" id="card-to" oninput="updateBuilder()" placeholder="Ej: Mi amor / Camila" class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-sage/35 text-sm focus:outline-none focus:border-botanical" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal/75 mb-1">De parte de:</label>
+                <input type="text" id="card-from" oninput="updateBuilder()" placeholder="Ej: Sebastián" class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-sage/35 text-sm focus:outline-none focus:border-botanical" />
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="flex justify-between text-xs text-charcoal/75 mb-1">
+                <label>Dedicatoria caligrafiada gratis (escrita a mano):</label>
+                <span id="char-count">0 / 140</span>
+              </div>
+              <textarea id="card-message" rows="2" maxlength="140" oninput="updateBuilder()" placeholder="Escribe aquí tu dedicatoria especial..." class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-sage/35 text-sm focus:outline-none focus:border-botanical"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-botanical mb-1.5">Zona de Entrega (Ciudad de Guatemala)</label>
+                <select id="delivery-zone" onchange="updateBuilder()" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-sage/40 text-xs sm:text-sm font-medium text-botanical focus:outline-none">
+                  <option value="25" data-label="Zonas 10, 14, 15, 16, 11">Zonas 10, 14, 15, 16, 11 (Q25 o GRATIS si total ≥ Q350)</option>
+                  <option value="35" data-label="Otras zonas de la ciudad">Otras zonas de la ciudad (+Q35)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-botanical mb-1.5">Horario de Entrega</label>
+                <select id="delivery-schedule" onchange="updateBuilder()" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-sage/40 text-xs sm:text-sm font-medium text-botanical focus:outline-none">
+                  <option value="Express (< 3 horas hoy)">⚡ Express (&lt; 3 horas hoy)</option>
+                  <option value="Programado (Mañana 9:00 AM - 12:00 PM)">📅 Programado · Mañana (9 AM - 12 PM)</option>
+                  <option value="Programado (Tarde 2:00 PM - 6:00 PM)">📅 Programado · Tarde (2 PM - 6 PM)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Derecho Sticky: Vista Previa en Vivo y Resumen (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+          <div class="bg-ivory rounded-3xl p-6 sm:p-7 border border-gold/50 shadow-luxury">
+            <div class="flex items-center justify-between border-b border-sage/20 pb-4 mb-5">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-sage">Vista Previa en Tiempo Real</span>
+                <h3 class="font-cinzel text-xl font-bold text-botanical">Tu Flora Box Personalizada</h3>
+              </div>
+              <span id="preview-rose-dot" class="w-6 h-6 rounded-full bg-[#B83A2D] border-2 border-gold shadow-sm" title="Color de rosas seleccionado"></span>
+            </div>
+
+            <!-- Vista Previa Interactiva de la Tarjeta Caligrafiada -->
+            <div class="paper-card rounded-2xl p-5 border border-gold/60 shadow-inner mb-5 relative">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-widest text-sage mb-2">
+                <span>FLORA BOX® · TARJETA CALIGRAFIADA</span>
+                <span>✒️ A mano</span>
+              </div>
+              <p class="font-cormorant italic text-sm text-botanical">
+                Para: <span id="preview-to" class="font-semibold">Alguien muy especial</span>
+              </p>
+              <p id="preview-msg" class="font-script text-2xl sm:text-[26px] text-charcoal leading-snug my-2 min-h-[56px]">
+                “Porque los pequeños detalles también dicen te quiero...”
+              </p>
+              <p class="font-cormorant italic text-sm text-botanical text-right">
+                Con cariño, <span id="preview-from" class="font-semibold">Tu nombre</span>
+              </p>
+            </div>
+
+            <!-- Desglose Dinámico de Elementos -->
+            <div class="space-y-2 text-xs sm:text-sm border-b border-sage/20 pb-4 mb-4">
+              <div class="flex justify-between text-charcoal">
+                <span id="summary-base-name" class="font-medium">Caja Clásica (6 Rosas) · Rojo Pasión</span>
+                <span id="summary-base-price" class="font-semibold">Q195</span>
+              </div>
+              <div id="summary-extras-list" class="space-y-1.5 text-charcoal/75">
+                <!-- Se llena dinámicamente -->
+              </div>
+              <div class="flex justify-between text-botanical pt-1">
+                <span>Envío Express (&lt; 3 horas)</span>
+                <span id="summary-delivery-price" class="font-semibold text-sage">GRATIS</span>
+              </div>
+            </div>
+
+            <!-- Total en Vivo -->
+            <div class="flex items-baseline justify-between mb-5">
+              <div>
+                <p class="text-xs text-charcoal/70">Total estimado</p>
+                <p id="free-shipping-hint" class="text-[11px] font-medium text-botanical">🎉 ¡Tienes Envío Express GRATIS!</p>
+              </div>
+              <p id="builder-total" class="font-cinzel text-3xl font-bold text-botanical">Q325</p>
+            </div>
+
+            <!-- Botones de Acción del Configurador -->
+            <div class="space-y-2.5">
+              <button type="button" onclick="addCustomBoxToCart()" class="w-full bg-botanical hover:bg-botanical/90 text-ivory py-3.5 rounded-2xl text-sm font-semibold shadow-md transition-all flex items-center justify-center gap-2">
+                <span>Agregar Caja Personalizada al Pedido</span>
+                <span class="text-gold">+</span>
+              </button>
+
+              <button type="button" onclick="sendCustomBoxToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-botanical py-3.5 rounded-2xl text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>Enviar Diseño a WhatsApp (+502 5535-2327)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CÓMO FUNCIONA (PROMESA OPERATIVA EN 4 PASOS)                       -->
+  <!-- ===================================================================== -->
+  <section id="como-funciona" class="py-16 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-widest text-sage">Cero Estrés · Transparencia Total</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold text-botanical mt-2">
+          Así Cumplimos Tu Sorpresa
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-linen rounded-3xl p-6 border border-sage/25 relative">
+          <span class="font-cinzel text-4xl font-bold text-gold/40">01</span>
+          <h3 class="font-cinzel text-lg font-bold text-botanical mt-2">Elige o Diseña</h3>
+          <p class="text-xs sm:text-sm text-charcoal/75 mt-2 leading-relaxed">
+            Selecciona un combo listo o arma tu caja personalizada en menos de 2 minutos desde tu celular.
+          </p>
+        </div>
+
+        <div class="bg-linen rounded-3xl p-6 border border-sage/25 relative">
+          <span class="font-cinzel text-4xl font-bold text-gold/40">02</span>
+          <h3 class="font-cinzel text-lg font-bold text-botanical mt-2">Pago Rápido</h3>
+          <p class="text-xs sm:text-sm text-charcoal/75 mt-2 leading-relaxed">
+            Confirma tu pedido al instante mediante transferencia bancaria (BI, BAM, G&amp;T) o link de pago con tarjeta.
+          </p>
+        </div>
+
+        <div class="bg-linen rounded-3xl p-6 border border-gold/50 relative shadow-card">
+          <span class="font-cinzel text-4xl font-bold text-terracotta/50">03</span>
+          <h3 class="font-cinzel text-lg font-bold text-botanical mt-2">Foto Previa Real</h3>
+          <p class="text-xs sm:text-sm text-charcoal/75 mt-2 leading-relaxed">
+            Antes de despachar, te enviamos por WhatsApp una fotografía real de tu caja armada y tu tarjeta caligrafiada.
+          </p>
+        </div>
+
+        <div class="bg-linen rounded-3xl p-6 border border-sage/25 relative">
+          <span class="font-cinzel text-4xl font-bold text-gold/40">04</span>
+          <h3 class="font-cinzel text-lg font-bold text-botanical mt-2">Entrega &lt; 3 Horas</h3>
+          <p class="text-xs sm:text-sm text-charcoal/75 mt-2 leading-relaxed">
+            Nuestro mensajero express entrega impecable en la puerta y te notificamos al momento de recibirlo.
+          </p>
+        </div>
+      </div>
+    </div>
+          <a href="https://wa.me/50255352327?text=Hola%20FLORA%20BOX%2C%20quisiera%20cotizar%20un%20pedido%20corporativo."
+             target="_blank" rel="noopener noreferrer"
+             class="bg-white/10 hover:bg-white/20 text-ivory border border-ivory/25 px-5 py-3 rounded-xl text-xs sm:text-sm font-medium transition-all">
+            💬 Chat Corporativo (+502 5535-2327)
+          </a>
+        </div>
+      </div>
+
+      <!-- Columnas del Footer -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-ivory/15">
+        <div class="md:col-span-2 space-y-4">
+          <div class="inline-block bg-ivory px-4 py-2 rounded-2xl">
+            <svg class="h-14 w-auto" viewBox="0 0 360 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(142, 4)">
+                <path d="M38 30 L14 23 L6 31 L24 38" stroke="#C4A462" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M38 30 L62 23 L70 31 L52 38" stroke="#C4A462" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M38 44 C38 35, 37 27, 38 19" stroke="#7D9082" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M37 33 C29 31, 21 25, 19 18 C26 19, 33 24, 37 33 Z" fill="#7D9082" fill-opacity="0.35" stroke="#7D9082" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M39 31 C47 29, 54 24, 57 18 C50 19, 43 23, 39 31 Z" fill="#7D9082" fill-opacity="0.35" stroke="#7D9082" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M38 20 C31 20, 27 14, 29 7 C31 3, 35 4, 38 6 C41 4, 45 3, 47 7 C49 14, 45 20, 38 20 Z" fill="#E4C3B7" stroke="#C28D7B" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M16 38 L38 46 L60 38 L60 56 L38 65 L16 56 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M38 46 L38 65" stroke="#7D9082" stroke-width="2.1"/>
+                <path d="M16 38 L38 46 L31 53 L9 45 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M60 38 L38 46 L45 53 L67 45 Z" fill="#FAF8F5" stroke="#7D9082" stroke-width="2.1" stroke-linejoin="round"/>
+              </g>
+              <text x="180" y="103" text-anchor="middle" font-family="'Cinzel', serif" font-size="33" font-weight="500" letter-spacing="3">
+                <tspan fill="#3F3F46">FLORA </tspan>
+                <tspan fill="#C4A462">BOX</tspan>
+              </text>
+              <line x1="34" y1="121" x2="72" y2="121" stroke="#3F3F46" stroke-width="1.2"/>
+              <text x="180" y="125" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="9.5" font-weight="500" letter-spacing="2.4" fill="#3F3F46">
+                FLORES • CHOCOLATES • DETALLES
+              </text>
+              <line x1="288" y1="121" x2="326" y2="121" stroke="#3F3F46" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <p class="text-sm text-ivory/80 max-w-md leading-relaxed">
+            “No solo entregamos flores; entregamos emociones envueltas en una presentación premium, listas para llegar a la puerta de esa persona especial en menos de 3 horas.”
+          </p>
+          <p class="text-xs text-gold">florabox.gt · Ciudad de Guatemala</p>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <h4 class="font-cinzel text-gold font-semibold uppercase tracking-wider text-xs">Navegación</h4>
+          <ul class="space-y-2 text-ivory/80">
+            <li><a href="#catalogo" class="hover:text-gold transition-colors">Catálogo de Combos</a></li>
+            <li><a href="#crea-tu-box" class="hover:text-gold transition-colors">Crea tu Box (3 Pasos)</a></li>
+            <li><a href="#asesor" class="hover:text-gold transition-colors">Asesor Express</a></li>
+            <li><a href="#como-funciona" class="hover:text-gold transition-colors">Garantía de Entrega</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <h4 class="font-cinzel text-gold font-semibold uppercase tracking-wider text-xs">Atención Directa</h4>
+          <ul class="space-y-2 text-ivory/85">
+            <li>
+              <a href="https://wa.me/50255352327?text=Hola%20Flora%20Box%2C%20quisiera%20cotizar%20un%20regalo%20express." target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors flex items-center gap-2 font-medium">
+                <span>📱 WhatsApp: +502 5535-2327</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:floraboxgt@gmail.com" class="hover:text-gold transition-colors flex items-center gap-2">
+                <span>✉️ floraboxgt@gmail.com</span>
+              </a>
+            </li>
+            <li class="text-ivory/70 text-xs pt-1">🕒 Lun – Sáb: 7:00 AM – 8:00 PM</li>
+            <li class="text-ivory/70 text-xs">📍 Cobertura: Zonas 10, 14, 15, 16, 11 y Ciudad de Guatemala</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/60 gap-2">
+        <p>© 2026 FLORA BOX® Guatemala. Todos los derechos reservados.</p>
+        <p>Emprendenegocios I · Universidad Galileo – FADMOS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 9. CARRITO LATERAL INTERACTIVO (SLIDE-OVER DRAWER) + CHECKOUT DUAL    -->
+  <!-- ===================================================================== -->
+  <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-botanical/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-gold/40">
+    <!-- Header del Carrito -->
+    <div class="p-5 bg-botanical text-ivory flex items-center justify-between">
+      <div>
+        <h3 class="font-cinzel text-lg font-bold text-gold">Tu Pedido Flora Box®</h3>
+        <p class="text-xs text-ivory/75">Entrega express en menos de 3 horas</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-ivory" aria-label="Cerrar carrito">
+        ✕
+      </button>
+    </div>
+
+    <!-- Barra de progreso Envío Gratis (> Q350) -->
+    <div class="px-5 py-3 bg-linen border-b border-sage/25">
+      <p id="drawer-shipping-msg" class="text-xs font-medium text-botanical mb-1.5">Agrega Q350 para obtener Envío Express GRATIS</p>
+      <div class="w-full h-2 bg-sage/25 rounded-full overflow-hidden">
+        <div id="drawer-shipping-bar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Lista de Artículos -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Formulario Rápido y Totales -->
+    <div class="p-5 bg-linen border-t border-gold/40 space-y-2.5">
+      <div class="grid grid-cols-2 gap-2">
+        <input type="text" id="checkout-sender" placeholder="Tu nombre (remitente)" class="px-3 py-2 rounded-xl bg-ivory border border-sage/40 text-xs focus:outline-none focus:border-botanical" />
+        <input type="text" id="checkout-recipient" placeholder="Nombre destinatario" class="px-3 py-2 rounded-xl bg-ivory border border-sage/40 text-xs focus:outline-none focus:border-botanical" />
+      </div>
+      <input type="text" id="checkout-address" placeholder="Zona y dirección exacta de entrega" class="w-full px-3 py-2 rounded-xl bg-ivory border border-sage/40 text-xs focus:outline-none focus:border-botanical" />
+      <select id="checkout-payment-method" class="w-full px-3 py-2 rounded-xl bg-ivory border border-sage/40 text-xs font-medium text-botanical focus:outline-none focus:border-botanical">
+        <option value="Transferencia bancaria (BI / BAM / G&T)">🏦 Pago: Transferencia bancaria (BI / BAM / G&amp;T)</option>
+        <option value="Link de pago con tarjeta (Visa / Mastercard)">💳 Pago: Link de pago con tarjeta (Visa / Mastercard)</option>
+      </select>
+
+      <div class="flex items-center justify-between text-sm pt-1">
+        <span class="text-charcoal/75">Subtotal + Envío:</span>
+        <span id="drawer-total" class="font-cinzel text-2xl font-bold text-botanical">Q0</span>
+      </div>
+
+      <!-- Botón Principal WhatsApp -->
+      <button onclick="checkoutViaWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-botanical py-3.5 rounded-2xl text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2">
+        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>Confirmar Pedido por WhatsApp (+502 5535-2327)</span>
+      </button>
+
+      <!-- Botón Secundario Pago en Línea + Copiar Resumen -->
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="openOnlinePaymentModal()" class="bg-botanical hover:bg-botanical/90 text-ivory py-2.5 rounded-xl text-xs font-semibold transition-all">
+          💳 Pagar en Línea
+        </button>
+        <button onclick="copyOrderSummary()" class="bg-ivory hover:bg-nudepink/30 text-botanical border border-sage/40 py-2.5 rounded-xl text-xs font-medium transition-all">
+          📋 Copiar Resumen
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 10. MODAL SIMULADOR DE PAGO EN LÍNEA (PASARELA LOCAL GT)              -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="fixed inset-0 bg-botanical/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-6 sm:p-7 border border-gold shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-sage/20 pb-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-sage font-semibold">Checkout Seguro · Guatemala</span>
+          <h3 class="font-cinzel text-xl font-bold text-botanical">Pago en Línea Flora Box®</h3>
+        </div>
+        <button onclick="closeOnlinePaymentModal()" class="p-1.5 rounded-lg hover:bg-linen text-charcoal">✕</button>
+      </div>
+
+      <div class="bg-linen p-4 rounded-2xl border border-gold/40 flex justify-between items-center">
+        <span class="text-xs font-medium text-charcoal">Total a pagar:</span>
+        <span id="modal-pay-total" class="font-cinzel text-2xl font-bold text-botanical">Q0</span>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <p class="font-semibold text-botanical">Elige tu método de pago preferido:</p>
+        <div class="p-3.5 rounded-2xl border border-botanical bg-nudepink/20 space-y-2">
+          <p class="font-bold text-botanical">💳 Link de Pago con Tarjeta (Visalink / Paggo)</p>
+          <p class="text-charcoal/75">Aceptamos Visa y Mastercard locales e internacionales en Quetzales (Q).</p>
+        </div>
+        <div class="p-3.5 rounded-2xl border border-sage/40 bg-linen/60 space-y-1">
+          <p class="font-bold text-botanical">🏦 Transferencia Inmediata (Sin recargo)</p>
+          <p class="text-charcoal/75">Banco Industrial · BAM · G&amp;T Continental — Envía tu boleta al WhatsApp para iniciar el armado de 15 min.</p>
+        </div>
+      </div>
+
+      <button onclick="confirmSimulatedPayment()" class="w-full bg-botanical hover:bg-botanical/90 text-gold py-3.5 rounded-2xl text-sm font-bold transition-all shadow-md">
+        Generar Orden y Notificar en WhatsApp →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. BOTÓN FLOTANTE DE WHATSAPP Y NOTIFICACIONES TOAST                 -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-3">
+    <div class="hidden sm:block bg-ivory text-botanical text-xs font-medium px-3.5 py-2 rounded-2xl shadow-luxury border border-gold/40">
+      ¿Necesitas un regalo hoy? <strong>+502 5535-2327</strong>
+    </div>
+    <a href="https://wa.me/50255352327?text=Hola%20Flora%20Box%2C%20quisiera%20cotizar%20un%20regalo%20express."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp al +502 5535-2327"
+       class="relative wa-pulse w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform">
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+  </div>
+
+  <!-- Contenedor de Toast Notifications -->
+  <div id="toast-container" class="fixed bottom-24 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. LÓGICA JAVASCRIPT INTERACTIVA DE FLORA BOX                        -->
+  <!-- ===================================================================== -->
+  <script>
+    // Número oficial real de WhatsApp de FLORA BOX Guatemala (+502 5535-2327)
+    const WHATSAPP_NUMBER = '50255352327';
+
+    // Catálogo oficial de combos prearmados
+    const COMBOS = {
+      dulce: {
+        id: 'dulce',
+        name: 'Combo Dulce Sorpresa',
+        price: 179,
+        details: '3 rosas frescas + 3 chocolates Ferrero + mini globo + tarjeta caligrafiada'
+      },
+      abrazo: {
+        id: 'abrazo',
+        name: 'Combo Abrazo Especial ⭐',
+        price: 319,
+        details: '6 rosas boutique + 6 chocolates gourmet + oso de peluche + globo metálico + caja Flora Box® + tarjeta'
+      },
+      plus: {
+        id: 'plus',
+        name: 'Combo Momento Plus 👑',
+        price: 489,
+        details: '8 rosas rojas + Vino Tinto Reserva 750ml (+18) + Ferrero x8 + oso grande + globo + caja luxury'
+      }
+    };
+
+    // Estado global del carrito y configurador
+    let cart = [];
+    let selectedRose = { name: 'Rojo Pasión', hex: '#B83A2D' };
+    let quizState = { occasion: 'amor', budget: 'mid' };
+
+    // -----------------------------------------------------------------------
+    // 1. CONTADOR DE SALIDA EXPRESS EN VIVO
+    // -----------------------------------------------------------------------
+    let secondsRemaining = 38 * 60 + 45;
+    setInterval(() => {
+      if (secondsRemaining <= 0) secondsRemaining = 45 * 60;
+      secondsRemaining--;
+      const mins = Math.floor(secondsRemaining / 60);
+      const secs = secondsRemaining % 60;
+      const el = document.getElementById('countdown-timer');
+      if (el) el.textContent = `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    }, 1000);
+
+    // -----------------------------------------------------------------------
+    // 2. MENÚ MÓVIL Y NOTIFICACIONES TOAST
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function showToast(message, isWarning = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 border transition-all duration-300 ${
+        isWarning
+          ? 'bg-terracotta text-white border-white/30'
+          : 'bg-botanical text-ivory border-gold/50'
+      }`;
+      toast.innerHTML = `<span>${isWarning ? '⚠️' : '🌹'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. ASESOR EXPRESS (QUIZ DE 10 SEGUNDOS)
+    // -----------------------------------------------------------------------
+    function selectQuiz(type, value, btnEl) {
+      quizState[type] = value;
+      const selector = type === 'occasion' ? '.quiz-btn-occ' : '.quiz-btn-bud';
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.classList.remove('border-2', 'border-botanical', 'bg-botanical', 'text-ivory');
+        btn.classList.add('border', 'border-sage/30', 'bg-linen/60', 'text-charcoal');
+      });
+      btnEl.classList.remove('border', 'border-sage/30', 'bg-linen/60', 'text-charcoal');
+      btnEl.classList.add('border-2', 'border-botanical', 'bg-botanical', 'text-ivory');
+
+      let recKey = 'abrazo';
+      if (quizState.budget === 'low') recKey = 'dulce';
+      else if (quizState.budget === 'high' || quizState.occasion === 'corp') recKey = 'plus';
+
+      const combo = COMBOS[recKey];
+      document.getElementById('quiz-rec-title').textContent = `${combo.name} — Q${combo.price}`;
+      document.getElementById('quiz-rec-desc').textContent = combo.details + '. Listo para entregar en menos de 3 horas.';
+      document.getElementById('quiz-rec-add').setAttribute('onclick', `quickAddCombo('${recKey}')`);
+      document.getElementById('quiz-rec-custom').setAttribute('onclick', `loadPresetIntoBuilder('${recKey}')`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CONFIGURADOR INTERACTIVO ("CREA TU BOX")
+    // -----------------------------------------------------------------------
+    function selectRoseColor(name, hex, btnEl) {
+      selectedRose = { name, hex };
+      document.getElementById('selected-rose-label').textContent = name;
+      document.getElementById('preview-rose-dot').style.backgroundColor = hex;
+
+      document.querySelectorAll('.rose-color-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-offset-2', 'ring-botanical');
+      });
+      btnEl.classList.add('ring-2', 'ring-offset-2', 'ring-botanical');
+      updateBuilder();
+    }
+
+    function toggleCustomBalloonInput() {
+      const checked = document.getElementById('extra-custom-balloon').checked;
+      document.getElementById('custom-balloon-wrapper').classList.toggle('hidden', !checked);
+    }
+
+    function toggleWineValidation() {
+      const checked = document.getElementById('extra-wine').checked;
+      document.getElementById('wine-age-wrapper').classList.toggle('hidden', !checked);
+    }
+
+    function loadPresetIntoBuilder(comboKey) {
+      const bases = document.querySelectorAll('input[name="boxBase"]');
+      const chocs = document.querySelectorAll('input[name="chocOption"]');
+
+      document.getElementById('extra-bear').checked = false;
+      document.getElementById('extra-balloon').checked = false;
+      document.getElementById('extra-custom-balloon').checked = false;
+      document.getElementById('extra-wine').checked = false;
+
+      if (comboKey === 'dulce') {
+        bases[0].checked = true;
+        chocs[1].checked = true;
+        document.getElementById('extra-balloon').checked = true;
+      } else if (comboKey === 'abrazo') {
+        bases[1].checked = true;
+        chocs[1].checked = true;
+        document.getElementById('extra-bear').checked = true;
+        document.getElementById('extra-balloon').checked = true;
+      } else if (comboKey === 'plus') {
+        bases[2].checked = true;
+        chocs[2].checked = true;
+        document.getElementById('extra-bear').checked = true;
+        document.getElementById('extra-balloon').checked = true;
+        document.getElementById('extra-wine').checked = true;
+      }
+
+      toggleCustomBalloonInput();
+      toggleWineValidation();
+      updateBuilder();
+      document.getElementById('crea-tu-box').scrollIntoView({ behavior: 'smooth' });
+      showToast('Combo cargado en el personalizador ✨');
+    }
+
+    function getBuilderState() {
+      const baseEl = document.querySelector('input[name="boxBase"]:checked');
+      const chocEl = document.querySelector('input[name="chocOption"]:checked');
+      const basePrice = Number(baseEl.value);
+      const baseName = `${baseEl.dataset.name} · ${selectedRose.name}`;
+
+      const extras = [];
+      let extrasTotal = 0;
+
+      const chocPrice = Number(chocEl.value);
+      if (chocPrice > 0) {
+        extras.push({ name: chocEl.dataset.name, price: chocPrice });
+        extrasTotal += chocPrice;
+      }
+
+      if (document.getElementById('extra-bear').checked) {
+        extras.push({ name: 'Osito de peluche suave', price: 65 });
+        extrasTotal += 65;
+      }
+      if (document.getElementById('extra-balloon').checked) {
+        extras.push({ name: 'Globo metálico estándar', price: 25 });
+        extrasTotal += 25;
+      }
+      if (document.getElementById('extra-custom-balloon').checked) {
+        const phrase = document.getElementById('custom-balloon-text').value.trim();
+        extras.push({
+          name: phrase ? `Globo personalizado ("${phrase}")` : 'Globo personalizado con nombre',
+          price: 35
+        });
+        extrasTotal += 35;
+      }
+      const hasWine = document.getElementById('extra-wine').checked;
+      if (hasWine) {
+        extras.push({ name: 'Botella de Vino Tinto 750ml (+18)', price: 95 });
+        extrasTotal += 95;
+      }
+
+      const subtotal = basePrice + extrasTotal;
+      const zoneSelect = document.getElementById('delivery-zone');
+      const baseZoneCost = Number(zoneSelect.value);
+      const zoneLabel = zoneSelect.options[zoneSelect.selectedIndex].dataset.label;
+      const scheduleLabel = document.getElementById('delivery-schedule').value;
+
+      // Política oficial: Envío gratis en compras >= Q350 en cobertura base
+      const deliveryCost = (subtotal >= 350 && baseZoneCost === 25) ? 0 : baseZoneCost;
+      const total = subtotal + deliveryCost;
+
+      const cardTo = document.getElementById('card-to').value.trim();
+      const cardFrom = document.getElementById('card-from').value.trim();
+      const cardMessage = document.getElementById('card-message').value.trim();
+
+      return {
+        baseName,
+        basePrice,
+        extras,
+        subtotal,
+        deliveryCost,
+        zoneLabel,
+        scheduleLabel,
+        total,
+        hasWine,
+        wineConfirmed: document.getElementById('wine-age-confirm').checked,
+        cardTo,
+        cardFrom,
+        cardMessage
+      };
+    }
+
+    function updateBuilder() {
+      const state = getBuilderState();
+
+      // Actualizar vista previa de tarjeta caligrafiada
+      document.getElementById('preview-to').textContent = state.cardTo || 'Alguien muy especial';
+      document.getElementById('preview-from').textContent = state.cardFrom || 'Tu nombre';
+      document.getElementById('preview-msg').textContent = state.cardMessage
+        ? `“${state.cardMessage}”`
+        : '“Porque los pequeños detalles también dicen te quiero...”';
+      document.getElementById('char-count').textContent = `${state.cardMessage.length} / 140`;
+
+      // Actualizar desglose de precios
+      document.getElementById('summary-base-name').textContent = state.baseName;
+      document.getElementById('summary-base-price').textContent = `Q${state.basePrice}`;
+
+      const extrasContainer = document.getElementById('summary-extras-list');
+      extrasContainer.innerHTML = state.extras.map(ex => `
+        <div class="flex justify-between">
+          <span>+ ${ex.name}</span>
+          <span>Q${ex.price}</span>
+        </div>
+      `).join('');
+
+      const delEl = document.getElementById('summary-delivery-price');
+      const hintEl = document.getElementById('free-shipping-hint');
+      if (state.deliveryCost === 0) {
+        delEl.textContent = 'GRATIS';
+        delEl.className = 'font-bold text-botanical';
+        hintEl.textContent = '🎉 ¡Desbloqueaste Envío Express GRATIS (>Q350)!';
+      } else {
+        delEl.textContent = `Q${state.deliveryCost}`;
+        delEl.className = 'font-semibold text-charcoal';
+        const diff = Math.max(0, 350 - state.subtotal);
+        hintEl.textContent = diff > 0
+          ? `Agrega Q${diff} más para Envío Gratis en zonas base`
+          : `Tarifa de envío según zona seleccionada`;
+      }
+
+      document.getElementById('builder-total').textContent = `Q${state.total}`;
+    }
+
+    function validateWineBeforeAction(state) {
+      if (state.hasWine && !state.wineConfirmed) {
+        showToast('Por favor confirma la casilla de mayoría de edad (+18) para incluir vino.', true);
+        document.getElementById('wine-age-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      return true;
+    }
+
+    function addCustomBoxToCart() {
+      const state = getBuilderState();
+      if (!validateWineBeforeAction(state)) return;
+
+      const extrasSummary = state.extras.map(e => e.name).join(', ');
+      const cardInfo = state.cardMessage
+        ? ` | Tarjeta para ${state.cardTo || 'Destinatario'}: "${state.cardMessage}"`
+        : '';
+
+      cart.push({
+        id: 'custom-' + Date.now(),
+        name: `Flora Box Personalizada (${state.baseName})`,
+        price: state.subtotal,
+        qty: 1,
+        details: `${extrasSummary || 'Arreglo floral base'} · ${state.zoneLabel} (${state.scheduleLabel})${cardInfo}`
+      });
+
+      renderCart();
+      toggleCartDrawer(true);
+      showToast('¡Tu Flora Box personalizada se agregó al pedido!');
+    }
+
+    function sendCustomBoxToWhatsApp() {
+      const state = getBuilderState();
+      if (!validateWineBeforeAction(state)) return;
+
+      const lines = [
+        'Hola *FLORA BOX®* 🌹✨, diseñé esta caja en su página web y quiero pedirla:',
+        '',
+        `*• Base:* ${state.baseName} (Q${state.basePrice})`,
+        ...state.extras.map(e => `*• Complemento:* ${e.name} (+Q${e.price})`),
+        `*• Zona:* ${state.zoneLabel}`,
+        `*• Horario:* ${state.scheduleLabel}`,
+        `*• Envío:* ${state.deliveryCost === 0 ? 'GRATIS' : 'Q' + state.deliveryCost}`,
+        state.cardTo ? `*• Para:* ${state.cardTo}` : '',
+        state.cardFrom ? `*• De:* ${state.cardFrom}` : '',
+        state.cardMessage ? `*• Dedicatoria caligrafiada:* "${state.cardMessage}"` : '',
+        '',
+        `*TOTAL ESTIMADO: Q${state.total}*`,
+        '¿Me confirman disponibilidad y datos de pago?'
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. GESTIÓN DEL CARRITO LATERAL Y CHECKOUT DUAL
+    // -----------------------------------------------------------------------
+    function quickAddCombo(comboKey) {
+      const combo = COMBOS[comboKey];
+      const existing = cart.find(item => item.id === combo.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: combo.id,
+          name: combo.name,
+          price: combo.price,
+          qty: 1,
+          details: combo.details
+        });
+      }
+      renderCart();
+      showToast(`${combo.name} agregado a tu pedido`);
+    }
+
+    function updateCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function calculateCartTotals() {
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= 350 ? 0 : 25);
+      return { subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+
+      const container = document.getElementById('cart-items-container');
+      const { subtotal, shipping, total } = calculateCartTotals();
+
+      // Barra de envío gratis
+      const pct = Math.min(100, Math.round((subtotal / 350) * 100));
+      document.getElementById('drawer-shipping-bar').style.width = `${pct}%`;
+      document.getElementById('drawer-shipping-msg').textContent = subtotal >= 350
+        ? '🎉 ¡Felicidades! Tu pedido tiene Envío Express GRATIS'
+        : `Te faltan Q${350 - subtotal} para Envío Express GRATIS (si no aplica tarifa base Q25)`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="text-4xl">💐</div>
+            <p class="font-cinzel text-lg font-semibold text-botanical">Tu caja está vacía</p>
+            <p class="text-xs text-charcoal/70 max-w-xs mx-auto">Explora nuestros combos listos o personaliza tu regalo en 3 pasos.</p>
+            <button onclick="toggleCartDrawer(false)" class="mt-2 bg-botanical text-ivory px-5 py-2.5 rounded-xl text-xs font-semibold">
+              Ver Catálogo
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="p-4 rounded-2xl bg-linen border border-sage/30 flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="font-semibold text-sm text-botanical">${item.name}</h4>
+              <span class="font-bold text-sm text-gold">Q${item.price * item.qty}</span>
+            </div>
+            <p class="text-xs text-charcoal/75 leading-relaxed">${item.details}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-sage/20">
+              <span class="text-[11px] text-sage">Unitario: Q${item.price}</span>
+              <div class="flex items-center gap-2 bg-ivory rounded-lg border border-sage/30 px-2 py-0.5">
+                <button onclick="updateCartQty(${idx}, -1)" class="text-botanical font-bold px-1.5">−</button>
+                <span class="text-xs font-semibold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="text-botanical font-bold px-1.5">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('drawer-total').textContent = `Q${total}`;
+    }
+
+    function buildOrderText() {
+      const { subtotal, shipping, total } = calculateCartTotals();
+      const sender = document.getElementById('checkout-sender').value.trim() || 'Cliente Web';
+      const recipient = document.getElementById('checkout-recipient').value.trim() || 'Por confirmar';
+      const address = document.getElementById('checkout-address').value.trim() || 'Por confirmar en chat';
+      const paymentMethod = document.getElementById('checkout-payment-method').value;
+
+      const itemsText = cart.map(
+        i => `• ${i.qty}x *${i.name}* — Q${i.price * i.qty}\n   _${i.details}_`
+      ).join('\n');
+
+      return [
+        'Hola *FLORA BOX®* 🌹✨, quiero confirmar el siguiente pedido:',
+        '',
+        itemsText,
+        '',
+        `*Subtotal:* Q${subtotal}`,
+        `*Envío Express (<3h):* ${shipping === 0 ? 'GRATIS' : 'Q' + shipping}`,
+        `*TOTAL A PAGAR: Q${total}*`,
+        '',
+        `*Remitente:* ${sender}`,
+        `*Destinatario:* ${recipient}`,
+        `*Dirección:* ${address}`,
+        `*Método de pago:* ${paymentMethod}`,
+        '',
+        'Quedo atento(a) a la confirmación y a la foto previa antes del despacho. 📸'
+      ].join('\n');
+    }
+
+    function checkoutViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Agrega al menos un combo antes de enviar tu pedido.', true);
+        return;
+      }
+      const text = buildOrderText();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Tu carrito está vacío.', true);
+        return;
+      }
+      const text = buildOrderText();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('Resumen del pedido copiado al portapapeles 📋');
+    }
+
+    function openOnlinePaymentModal() {
+      if (cart.length === 0) {
+        showToast('Agrega un combo a tu pedido para continuar al pago.', true);
+        return;
+      }
+      const { total } = calculateCartTotals();
+      document.getElementById('modal-pay-total').textContent = `Q${total}`;
+      const modal = document.getElementById('payment-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOnlinePaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmSimulatedPayment() {
+      closeOnlinePaymentModal();
+      showToast('¡Orden registrada! Abriendo WhatsApp para coordinar foto previa...');
+      setTimeout(() => checkoutViaWhatsApp(), 700);
+    }
+
+    // Inicializar estado visual al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBuilder();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
